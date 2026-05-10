@@ -1,0 +1,16 @@
+FROM ubuntu:24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        g++-14-aarch64-linux-gnu \
+        binutils-aarch64-linux-gnu \
+        libc6-dev-arm64-cross \
+    && rm -rf /var/lib/apt/lists/*
+
+# Symlink so plain 'aarch64-linux-gnu-g++' points to version 14
+RUN update-alternatives --install /usr/bin/aarch64-linux-gnu-g++ \
+        aarch64-linux-gnu-g++ /usr/bin/aarch64-linux-gnu-g++-14 100
+
+ENV CXX=aarch64-linux-gnu-g++
+ENV CC=aarch64-linux-gnu-gcc-14
+
+WORKDIR /work
