@@ -32,7 +32,7 @@ target_sources(zero_core
             ${ZERO_MODULE_SOURCES}
 )
 
-add_executable(app src/main.cpp)
+add_executable(app src/main.cpp src/start.cpp)
 target_link_libraries(app PRIVATE zero_core)
 
 if(ZERO_IS_WASI)
@@ -41,9 +41,18 @@ if(ZERO_IS_WASI)
 endif()
 
 option(ZERO_FULLY_STATIC "Link the app fully static when possible" ON)
+option(ZERO_NOSTDLIB "Link without libc/libstdc++ (uses custom _start)" ON)
+
+option(ZERO_SMALL_PAGES "Use 4KB page alignment (smaller binary, requires 4KB-page kernel)" ON)
+
 if(ZERO_FULLY_STATIC AND NOT ZERO_IS_WASI)
-    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    if(ZERO_NOSTDLIB)
+        target_link_options(app PRIVATE -nostdlib -static -Wl,--gc-sections)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
         target_link_options(app PRIVATE -static -static-libgcc -static-libstdc++)
+    endif()
+    if(ZERO_SMALL_PAGES AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_link_options(app PRIVATE -Wl,-z,max-page-size=4096)
     endif()
 endif()
 

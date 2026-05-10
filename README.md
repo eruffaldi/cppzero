@@ -24,10 +24,15 @@ There will be a lot of wheel reinvented here.
 
 # Requirements
 
-- Clang or GCC(>=14) for Intal and Arm
+- GCC(>=14) for Intal and Arm
 - CMake and ninja for building
+- Docker for cross compiling to Arm
+
+# Results
+
+- minimal hello world with stripped runtime (9KB Intel, 6KB Arm)
 
 # Roadmap
 
 - core modules
-- 
+- workable network app

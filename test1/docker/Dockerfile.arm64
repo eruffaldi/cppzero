@@ -4,6 +4,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         g++-14-aarch64-linux-gnu \
         binutils-aarch64-linux-gnu \
         libc6-dev-arm64-cross \
+        cmake \
+        ninja-build \
     && rm -rf /var/lib/apt/lists/*
 
 # Symlink so plain 'aarch64-linux-gnu-g++' points to version 14
